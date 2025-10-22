@@ -1,14 +1,24 @@
 services:
-  conjur:
-    image: registry.tld/conjur-appliance-cuke-master:5.0-stable
-    security_opt:
-      - seccomp:unconfined # --security-opt seccomp=unconfined
-    hostname: conjur
-    ports:
-      - "4443:443"
+  # conjur:
+  #   image: registry.tld/conjur-appliance-cuke-master:5.0-stable
+  #   security_opt:
+  #     - seccomp:unconfined # --security-opt seccomp=unconfined
+  #   hostname: conjur
+  #   ports:
+  #     - "4443:443"
 
 #  cli:
 #    image: cyberark/conjur-cli:8
 #    volumes:
 #      - .:/demo
-      
+  client:
+    platform: linux/arm64
+    # image: cyberark/conjur:1.21.1-arm64
+    build:
+      dockerfile: conjur-cli.dockerfile
+    container_name: cli
+    # depends_on:]
+    entrypoint: sleep
+    command: infinity
+    volumes:
+      - .:/demo
